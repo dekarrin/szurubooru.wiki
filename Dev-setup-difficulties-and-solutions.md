@@ -2,7 +2,7 @@
 
 There is not much in the official docs so doc'ing getting this to run in a dev environemnt (vs code) on linux.
 
-## Are you trying to mount a directory onto a file (or vice-versa)?
+# Are you trying to mount a directory onto a file (or vice-versa)?
 
 `docker-compose up` produces an error similar to this:
 
@@ -14,12 +14,16 @@ Can result from a sequence of steps:
  * The docker container was started when server/config.yaml didn't exist on the host machine via `docker-compose up`; this will cause a new *directory* to be put in its place.
 * Somehow, this can get 'stuck' in docker-compose. Possibly bc a rebuild causes the dir to be loaded in to the image itself; more debugging would be needed to verify this. This is what results in the error.
 
-### Solution:
+## Solution:
 
 Force a rebuild using `docker build --no-cache` of the image. Then start as normal.
 
-## Dockerfile caching re-arranging
+# Dockerfile caching re-arranging
 
 Some re-arranging of the Dockerfile for server is needed to prevent it from continually rebuilding deps and taking a long time and having gigs and gigs of intermediate images.
 
 Just move the copy step down a little bit.
+
+# Permission denied: '/data/temporary-uploads'
+
+You may get the above while trying to load an image after things are running. 
