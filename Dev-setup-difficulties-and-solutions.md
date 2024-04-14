@@ -7,3 +7,5 @@ Cannot start service server: failed to create shim task: OCI runtime create fail
 ```
 
 Can result if the docker container was started when config.yaml didn't exist on the host machine. This causes mounting to create a new dir instead of mounting a file directly. To solve this, erase the prior volume and attempt to restart it.
+
+Still looking into how to 'erase'; docker info is horribly reticent on this. Unfortunately most cases are the user genuinely doing something else like mounting a file when the dir is already in the container somehow. Trying an image rebuild.
