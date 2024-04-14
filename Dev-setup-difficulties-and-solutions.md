@@ -16,4 +16,10 @@ Can result from a sequence of steps:
 
 ### Solution:
 
-Force a rebuild using `docker build --no-cache` of the image. Then 
+Force a rebuild using `docker build --no-cache` of the image. Then start as normal.
+
+## Dockerfile caching re-arranging
+
+Some re-arranging of the Dockerfile for server is needed to prevent it from continually rebuilding deps and taking a long time and having gigs and gigs of intermediate images.
+
+Just move the copy step down a little bit.
