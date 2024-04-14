@@ -1,4 +1,8 @@
-# Are you trying to mount a directory onto a file (or vice-versa)?
+# Difficulties and Debugging
+
+There is not much in the official docs so doc'ing getting this to run in a dev environemnt (vs code) on linux.
+
+## Are you trying to mount a directory onto a file (or vice-versa)?
 
 `docker-compose up` produces an error similar to this:
 
@@ -6,6 +10,10 @@
 Cannot start service server: failed to create shim task: OCI runtime create failed: runc create failed: unable to start container process: error during container init: error mounting "/home/dekarrin/projects/szurubooru/server/config.yaml" to rootfs at "/opt/app/config.yaml": mount /home/dekarrin/projects/szurubooru/server/config.yaml:/opt/app/config.yaml (via /proc/self/fd/6), flags: 0x5000: not a directory: unknown: Are you trying to mount a directory onto a file (or vice-versa)? Check if the specified host path exists and is the expected type
 ```
 
-Can result if the docker container was started when config.yaml didn't exist on the host machine. This causes mounting to create a new dir instead of mounting a file directly. To solve this, erase the prior volume and attempt to restart it.
+Can result from a sequence of steps:
+ * The docker container was started when server/config.yaml didn't exist on the host machine via `docker-compose up`; this will cause a new *directory* to be put in its place.
+* Somehow, this can get 'stuck' in docker-compose. Possibly bc a rebuild causes the dir to be loaded in to the image itself; more debugging would be needed to verify this. This is what results in the error.
 
-Still looking into how to 'erase'; docker info is horribly reticent on this. Unfortunately most cases are the user genuinely doing something else like mounting a file when the dir is already in the container somehow. Trying an image rebuild.
+### Solution:
+
+Force a rebuild using `docker build --no-cache` of the image. Then 
