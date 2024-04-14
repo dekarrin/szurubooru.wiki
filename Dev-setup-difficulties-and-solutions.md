@@ -26,4 +26,4 @@ Just move the copy step down a little bit.
 
 # Permission denied: '/data/temporary-uploads'
 
-You may get the above while trying to load an image after things are running. 
+Above error can occur in logs when you get an Internal Server Error while uploading an image. This indicates that the mount point is not writable by the docker command. In my case, docker command runs as my user, `dekarrin`, via assigning myself to the `docker` system group. So, I needed to go in and chown the MOUNT_DIR to myself: `chown dekarrin:dekarrin /var/local/szurubooru/data`.
