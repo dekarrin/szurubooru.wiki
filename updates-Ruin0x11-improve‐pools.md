@@ -1,0 +1,1 @@
+Original PR up at - https://github.com/rr-/szurubooru/pull/403 need to follow advice given, should render dep issues moot.
