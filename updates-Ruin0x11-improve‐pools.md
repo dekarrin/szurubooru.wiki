@@ -15,3 +15,5 @@ Original PR up at - https://github.com/rr-/szurubooru/pull/403 need to follow ad
   },
 ]
 ```
+
+* Update both base and post search configs to be able to handle new `sort:pool` keyword.
