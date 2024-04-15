@@ -5,8 +5,13 @@ Original PR up at - https://github.com/rr-/szurubooru/pull/403 need to follow ad
 ```
 [
   {
-     "pool": 12,
-     "
+    "pool": {
+      (full Pool model here)
+    },
+    "first_post": {"id": 124, "thumbnailUrl": "/url/to/thumbnail"},
+    "prev_post": {"id": 122, "thumbnailUrl": "/url/to/thumbnail"},
+    "next_post": {"id": 121, "thumbnailUrl": "/url/to/thumbnail"},
+    "last_post": {"id": 128, "thumbnailUrl": "/url/to/thumbnail"},
   },
 ]
 ```
