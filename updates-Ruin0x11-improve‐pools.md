@@ -16,5 +16,7 @@ Original PR up at - https://github.com/rr-/szurubooru/pull/403 need to follow ad
 ]
 ```
 
-* Update both base and post search configs to be able to handle new `sort:pool` keyword.
+* Update both base and post search configs to be able to handle new `sort:pool` keyword. *multi search columns*
 * Pool search config was updated (to work? only a few minor changes).
+* Executor got update to get_around to support abstracted base/post search configs.
+* Executor got update to handle multiple search columns in _prepare_db_query
